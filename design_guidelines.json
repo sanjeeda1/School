@@ -1,0 +1,154 @@
+{
+  "theme": "light",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "domain": "School Management System Dashboard",
+  "vibe": "Authority, Clarity, Truth, Functional Beauty. Strict adherence to grids, high readability, zero decorative fluff.",
+  "colors": {
+    "background": "#F9F9FC",
+    "surface": "#FFFFFF",
+    "text_primary": "#0A0A0B",
+    "text_secondary": "#52525B",
+    "border": "rgba(10, 10, 11, 0.12)",
+    "primary": {
+      "DEFAULT": "#002FA7",
+      "hover": "#002585",
+      "text": "#FFFFFF"
+    },
+    "accents": {
+      "red": "#FF2A00",
+      "yellow": "#FFD700",
+      "green": "#00C853"
+    },
+    "rules": [
+      "95% of the UI must be monochrome (White, Grays, Black).",
+      "Color is strictly for function. Use primary blue only for primary CTAs.",
+      "Use semantic accents (red, green, yellow) strictly for status indicators (attendance, grades, payment status).",
+      "No gradients anywhere. Use flat, solid colors.",
+      "Hover state color must be a lighter/darker hue of the active state, never rely on opacity changes alone."
+    ]
+  },
+  "typography": {
+    "headings": {
+      "family": "Cabinet Grotesk",
+      "fallback": "sans-serif",
+      "styles": {
+        "h1": "text-4xl sm:text-5xl font-bold tracking-tight leading-none",
+        "h2": "text-2xl sm:text-3xl font-semibold tracking-tight leading-tight",
+        "h3": "text-xl font-medium tracking-tight",
+        "h4": "text-lg font-medium tracking-tight"
+      }
+    },
+    "body": {
+      "family": "IBM Plex Sans",
+      "fallback": "sans-serif",
+      "styles": {
+        "base": "text-base leading-relaxed text-zinc-800",
+        "small": "text-sm text-zinc-600",
+        "overline": "text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500",
+        "data": "tabular-nums font-medium text-zinc-900"
+      }
+    },
+    "rules": [
+      "Do not use Inter, Roboto, or Open Sans.",
+      "Never center text by default. Flush left alignment is mandatory for the Swiss style.",
+      "Ensure all text against colored backgrounds maintains a 4.5:1 minimum contrast ratio."
+    ]
+  },
+  "layout_and_spacing": {
+    "system": "The Control Room Grid",
+    "container": "w-full max-w-screen-2xl mx-auto px-4 md:px-8",
+    "grid": {
+      "base": "grid grid-cols-1 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6",
+      "spans": {
+        "summary_widget": "col-span-1",
+        "primary_chart": "col-span-1 md:col-span-2 xl:col-span-3",
+        "data_table": "col-span-1 md:col-span-3 xl:col-span-4"
+      }
+    },
+    "spacing_scale": [
+      "p-4",
+      "p-6",
+      "p-8"
+    ],
+    "rules": [
+      "Generous Spacing Philosophy: Use 2x more padding than standard frameworks. Cards should have minimum p-6.",
+      "Strict Grid: Every pixel utilized. Use h-full on direct children of grid so heights match.",
+      "Borders over Shadows: Eliminate all drop shadows. Use 1px solid borders (`border-black/10`) to define surfaces."
+    ]
+  },
+  "components": {
+    "surfaces": {
+      "cards": "bg-white border border-black/10 rounded-none sm:rounded-sm shadow-none overflow-hidden",
+      "headers": "bg-white/80 backdrop-blur-xl border-b border-black/10 sticky top-0 z-50",
+      "modals": "bg-white border border-black/10 shadow-2xl rounded-sm"
+    },
+    "buttons": {
+      "primary": "bg-[#002FA7] text-white hover:bg-[#002585] rounded-none px-6 py-2.5 font-medium transition-colors",
+      "secondary": "bg-transparent text-[#0A0A0B] border border-black/20 hover:border-black/50 rounded-none px-6 py-2.5 font-medium transition-colors",
+      "ghost": "bg-transparent text-zinc-600 hover:text-[#0A0A0B] hover:bg-zinc-100 rounded-none px-4 py-2 transition-colors"
+    },
+    "inputs": {
+      "base": "bg-white border border-black/20 focus:border-[#002FA7] focus:ring-1 focus:ring-[#002FA7] rounded-none px-4 py-2 text-base w-full transition-all outline-none"
+    },
+    "badges": {
+      "success": "bg-green-100 text-green-800 border border-green-200 px-2 py-0.5 rounded-none text-xs font-semibold uppercase tracking-wider",
+      "warning": "bg-yellow-100 text-yellow-800 border border-yellow-200 px-2 py-0.5 rounded-none text-xs font-semibold uppercase tracking-wider",
+      "danger": "bg-red-100 text-red-800 border border-red-200 px-2 py-0.5 rounded-none text-xs font-semibold uppercase tracking-wider",
+      "neutral": "bg-zinc-100 text-zinc-800 border border-zinc-200 px-2 py-0.5 rounded-none text-xs font-semibold uppercase tracking-wider"
+    },
+    "rules": [
+      "Never use rounded-full or heavy border-radiuses. Stick to rounded-none or max rounded-sm to maintain Swiss brutalism.",
+      "Customizing Shadcn: Remove default border-radius classes in all Shadcn components (Dialog, Select, Input, Button).",
+      "Table rows should only have a bottom border, no vertical lines."
+    ]
+  },
+  "motion": {
+    "transitions": "transition-all duration-200 ease-in-out",
+    "hover_effects": "Hovering interactive elements changes border color or text color. No translation (transform: translateY) or scaling. Keep it grounded.",
+    "rules": [
+      "Micro-interactions only. No bouncy physics. Simple, fast state changes."
+    ]
+  },
+  "icons_and_assets": {
+    "icon_library": "@phosphor-icons/react",
+    "icon_style": "Use 'regular' weight for UI, 'fill' for active states. Phosphor icons give a geometric, technical feel.",
+    "installation": "yarn add @phosphor-icons/react"
+  },
+  "testing": {
+    "rules": [
+      "All interactive elements MUST include data-testid attribute (kebab-case, role-based).",
+      "Example: data-testid='login-submit-button', data-testid='attendance-mark-present'"
+    ]
+  },
+  "media": {
+    "images": [
+      {
+        "category": "Hero/Background",
+        "url": "https://images.unsplash.com/photo-1603958956194-cf9718dba4b1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBzY2hvb2wlMjBidWlsZGluZ3xlbnwwfHx8fDE3NzYwNTQ5Mjd8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Clean, architectural view of a white concrete building. Use for login background overlay with high-contrast UI.",
+        "usage": "Login Page Background"
+      },
+      {
+        "category": "Student Avatars",
+        "url": "https://images.unsplash.com/photo-1543689604-6fe8dbcd1f59?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwxfHxkaXZlcnNlJTIwc3R1ZGVudCUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NjA1NDkyN3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Student portrait. Use as a default avatar in student rosters or student detail pages.",
+        "usage": "Student Profile Avatar"
+      },
+      {
+        "category": "Class Group/Banner",
+        "url": "https://images.unsplash.com/photo-1758270705641-acf09b68a91f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHw0fHxkaXZlcnNlJTIwc3R1ZGVudCUyMHBvcnRyYWl0fGVufDB8fHx8MTc3NjA1NDkyN3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Group of diverse students. Use as banner image for class overview or course detail page.",
+        "usage": "Course/Class Details Banner"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install `cabinet-grotesk` and `ibm-plex-sans` fonts (e.g., via Fontsource or Google Fonts for IBM Plex, and local/CDN for Cabinet Grotesk). Set up tailwind config to use them for sans/mono fallbacks.",
+    "Use Phosphor icons. Do not use lucide-react unless absolutely necessary.",
+    "Override default shadcn styles: Remove all border radiuses (`rounded-md`, `rounded-lg`) by changing them to `rounded-none` or `rounded-sm`.",
+    "Remove all drop-shadows from Shadcn cards and dialogs. Use strict 1px borders.",
+    "Data density is key: keep paddings consistent, don't waste vertical space in tables, use tabular-nums for numeric columns.",
+    "All charts (Recharts) must use the solid accent colors defined above against white backgrounds. Avoid gradients in charts.",
+    "Ensure the sidebar navigation is crisp, using left-aligned text, no hover backgrounds—just border-left indicators or bold text for active states."
+  ]
+}
